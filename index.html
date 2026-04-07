@@ -8,43 +8,43 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #0d0f14;
-  --surface: #141720;
-  --surface2: #1c2030;
-  --border: #252a3a;
-  --border2: #2e3549;
-  --text: #e8eaf2;
-  --muted: #6b7394;
-  --u1: #00d4aa;
-  --u1dim: rgba(0,212,170,.12);
-  --oe: #ff7b47;
-  --oedim: rgba(255,123,71,.12);
-  --u2: #7b6cff;
-  --u2dim: rgba(123,108,255,.12);
-  --accent: #f0e040;
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface2: #f0f2f8;
+  --border: #e2e6f0;
+  --border2: #d0d5e8;
+  --text: #1a1d2e;
+  --muted: #7a82a0;
+  --u1: #00b894;
+  --u1dim: rgba(0,184,148,.12);
+  --oe: #e05a2b;
+  --oedim: rgba(224,90,43,.12);
+  --u2: #5b4de8;
+  --u2dim: rgba(91,77,232,.12);
+  --accent: #d97706;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
 
-/* TOP NAV */
 .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;
-  background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;gap:12px;flex-wrap:wrap}
+  background:var(--surface);border-bottom:2px solid var(--border);position:sticky;top:0;z-index:100;gap:12px;flex-wrap:wrap;
+  box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .logo{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;letter-spacing:-.5px;
   background:linear-gradient(90deg,var(--u1),var(--u2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.logo span{color:var(--muted);-webkit-text-fill-color:var(--muted);font-weight:700}
-.nav-tabs{display:flex;gap:4px;background:var(--bg);border-radius:10px;padding:4px}
+.logo span{-webkit-text-fill-color:var(--muted);font-weight:700}
+.nav-tabs{display:flex;gap:4px;background:var(--bg);border-radius:10px;padding:4px;border:1px solid var(--border)}
 .tab{padding:7px 18px;border-radius:7px;border:none;cursor:pointer;font-size:12px;font-weight:600;
   font-family:'DM Sans',sans-serif;transition:all .2s;color:var(--muted);background:transparent}
 .tab:hover{color:var(--text)}
-.tab.active{color:#000;font-weight:700}
+.tab.active{color:#fff;font-weight:700}
 .tab.t-u1.active{background:var(--u1)}
 .tab.t-oe.active{background:var(--oe)}
-.tab.t-u2.active{background:var(--u2);color:#fff}
-.tab.t-all.active{background:var(--accent);color:#000}
+.tab.t-u2.active{background:var(--u2)}
+.tab.t-all.active{background:var(--accent)}
 .status-area{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.sync-dot{width:8px;height:8px;border-radius:50%;background:#555;display:inline-block;margin-right:4px;transition:background .3s}
-.sync-dot.ok{background:var(--u1);box-shadow:0 0 6px var(--u1)}
-.sync-dot.err{background:#ff4757}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:#ccc;display:inline-block;margin-right:4px;transition:background .3s}
+.sync-dot.ok{background:var(--u1);box-shadow:0 0 5px var(--u1)}
+.sync-dot.err{background:#e53e3e}
 .sync-dot.loading{background:var(--accent);animation:pulse 1s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 .sync-label{font-size:11px;font-family:'DM Mono',monospace;color:var(--muted)}
@@ -52,49 +52,44 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min
   color:var(--muted);font-size:11px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
 .btn-sm:hover{border-color:var(--u1);color:var(--u1)}
 
-/* MAIN */
 .main{padding:24px 28px;max-width:1800px;margin:0 auto}
-
-/* UNIT PANELS */
 .unit-panel{display:none}
 .unit-panel.active{display:block}
 
-/* SECTION HEADER */
 .sec-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;margin-top:4px}
 .sec-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
 .sec-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;letter-spacing:-.3px}
 .sec-sub{font-size:11px;color:var(--muted);font-family:'DM Mono',monospace;margin-left:auto}
 
-/* STATS BAR */
 .stats-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 .stat-pill{background:var(--surface);border:1px solid var(--border);border-radius:20px;
-  padding:5px 14px;font-size:11px;color:var(--muted);font-family:'DM Mono',monospace}
+  padding:5px 14px;font-size:11px;color:var(--muted);font-family:'DM Mono',monospace;box-shadow:0 1px 3px rgba(0,0,0,.04)}
 .stat-pill b{color:var(--text)}
 
-/* CARDS */
 .cards{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;
-  padding:14px 16px;flex:1;min-width:140px;position:relative;overflow:hidden;transition:border-color .2s}
-.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+  padding:14px 16px;flex:1;min-width:140px;position:relative;overflow:hidden;
+  transition:border-color .2s;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
 .card.c-u1::before{background:var(--u1)}
 .card.c-oe::before{background:var(--oe)}
 .card.c-u2::before{background:var(--u2)}
-.card:hover{border-color:var(--border2)}
+.card:hover{border-color:var(--border2);box-shadow:0 4px 12px rgba(0,0,0,.08)}
 .card .lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;font-weight:600;line-height:1.4}
 .card .val{font-size:18px;font-weight:700;font-family:'DM Mono',monospace;margin:6px 0 3px;color:var(--text)}
 .card .rng{font-size:10px;color:var(--muted);font-family:'DM Mono',monospace}
 .card .cnt{font-size:9px;margin-top:3px;font-family:'DM Mono',monospace}
 
-/* FILTER BOX */
-.fbox{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:18px}
+.fbox{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;
+  margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
 .frow{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:10px}
 .frow:last-child{margin-bottom:0}
 .fg label{font-size:10px;color:var(--muted);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:.6px;font-weight:600}
 .fg select,.fg input{background:var(--bg);border:1px solid var(--border2);color:var(--text);
   padding:7px 12px;border-radius:8px;font-size:12px;outline:none;font-family:'DM Sans',sans-serif}
-.fg select:focus,.fg input:focus{border-color:var(--u1)}
+.fg select:focus,.fg input:focus{border-color:var(--u1);background:#fff}
 .divider{width:100%;height:1px;background:var(--border);margin:10px 0}
-.btn-apply{background:var(--u1);color:#000;border:none;border-radius:8px;padding:8px 18px;
+.btn-apply{background:var(--u1);color:#fff;border:none;border-radius:8px;padding:8px 18px;
   font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif}
 .btn-reset{background:var(--surface2);border:1px solid var(--border2);color:var(--muted);border-radius:8px;
   padding:8px 16px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif}
@@ -104,28 +99,26 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min
 .btn-reset:hover,.btn-export:hover{border-color:var(--text);color:var(--text)}
 .afl{font-size:10px;color:var(--accent);margin-top:8px;font-family:'DM Mono',monospace}
 
-/* PARAM PILLS */
 .params{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
 .pbtn{padding:5px 13px;border-radius:16px;border:1.5px solid;font-size:10px;font-weight:600;
   cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
 
-/* CHARTS GRID */
-.charts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
-.cbox{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px}
+.cbox{background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
 .cbox.full{grid-column:1/-1}
 .ctitle{font-size:11px;font-weight:600;color:var(--muted);margin-bottom:12px;
   display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.6px}
 .cdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
 .no-data-msg{text-align:center;padding:40px;color:var(--muted);font-size:12px;font-family:'DM Mono',monospace}
 
-/* TABLE */
-.tbox{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px}
+.tbox{background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
 .thead-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
 .ttitle{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
 .tscroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:11px;min-width:900px;font-family:'DM Mono',monospace}
-th{background:var(--bg);color:var(--muted);padding:8px 10px;text-align:left;
-  border-bottom:1px solid var(--border);white-space:nowrap;font-size:10px;
+th{background:var(--surface2);color:var(--muted);padding:8px 10px;text-align:left;
+  border-bottom:2px solid var(--border);white-space:nowrap;font-size:10px;
   text-transform:uppercase;letter-spacing:.5px;cursor:pointer;user-select:none}
 th:hover{color:var(--text)}
 th.sort-asc::after{content:' ↑';color:var(--u1)}
@@ -133,44 +126,39 @@ th.sort-desc::after{content:' ↓';color:var(--u1)}
 td{padding:7px 10px;border-bottom:1px solid var(--border);color:var(--text);white-space:nowrap}
 tr:hover td{background:var(--surface2)}
 .loading{text-align:center;padding:50px;color:var(--muted);font-size:13px;font-family:'DM Mono',monospace}
-.progress-bar{background:var(--border);border-radius:4px;height:3px;margin:10px auto 0;max-width:200px;overflow:hidden}
-.progress-fill{background:var(--u1);height:100%;border-radius:4px;transition:width .3s}
-.err-box{background:rgba(255,71,87,.08);border:1px solid rgba(255,71,87,.3);border-radius:10px;
-  padding:20px;color:#ff6b7a;font-size:12px;line-height:2;font-family:'DM Mono',monospace}
+.err-box{background:#fef2f2;border:1px solid #fecaca;border-radius:10px;
+  padding:20px;color:#dc2626;font-size:12px;line-height:2;font-family:'DM Mono',monospace}
 .pagination{display:flex;gap:4px;align-items:center;margin-top:10px;flex-wrap:wrap}
-.pg-btn{padding:4px 10px;border-radius:5px;border:1px solid var(--border);background:var(--bg);
+.pg-btn{padding:4px 10px;border-radius:5px;border:1px solid var(--border);background:var(--surface);
   color:var(--muted);font-size:10px;cursor:pointer;font-family:'DM Mono',monospace}
 .pg-btn:hover{border-color:var(--u1);color:var(--u1)}
-.pg-btn.active{background:var(--u1);color:#000;border-color:var(--u1);font-weight:700}
+.pg-btn.active{background:var(--u1);color:#fff;border-color:var(--u1);font-weight:700}
 .pg-info{font-size:10px;color:var(--muted);margin-left:6px;font-family:'DM Mono',monospace}
 
-/* DEBUG */
-.debug-box{background:rgba(0,212,170,.05);border:1px solid rgba(0,212,170,.2);border-radius:10px;
-  padding:12px 16px;margin-bottom:14px;font-size:10px;color:var(--u1);display:none;font-family:'DM Mono',monospace}
+.debug-box{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;
+  padding:12px 16px;margin-bottom:14px;font-size:10px;color:#166534;display:none;font-family:'DM Mono',monospace}
 .debug-box pre{white-space:pre-wrap;word-break:break-all;max-height:200px;overflow-y:auto}
 
-/* ALL UNITS OVERVIEW */
 .overview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
 .ov-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;
-  position:relative;overflow:hidden;cursor:pointer;transition:all .25s}
-.ov-card:hover{border-color:var(--border2);transform:translateY(-2px)}
-.ov-card::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;opacity:.04;pointer-events:none}
-.ov-card.ov-u1::after{background:var(--u1)}
-.ov-card.ov-oe::after{background:var(--oe)}
-.ov-card.ov-u2::after{background:var(--u2)}
+  position:relative;overflow:hidden;cursor:pointer;transition:all .25s;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.ov-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.10)}
+.ov-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.ov-card.ov-u1::before{background:var(--u1)}
+.ov-card.ov-oe::before{background:var(--oe)}
+.ov-card.ov-u2::before{background:var(--u2)}
 .ov-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;font-family:'Syne',sans-serif}
-.ov-name{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:6px}
+.ov-name{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:6px;color:var(--text)}
 .ov-cols{font-size:10px;color:var(--muted);line-height:1.8;font-family:'DM Mono',monospace}
 .ov-status{font-size:10px;font-family:'DM Mono',monospace;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
 .ov-rows{font-size:24px;font-weight:700;font-family:'DM Mono',monospace;margin-top:8px}
 
 canvas{max-height:220px}
-@media(max-width:900px){.charts{grid-template-columns:1fr}.cbox.full{grid-column:1}.overview-grid{grid-template-columns:1fr}}
+@media(max-width:900px){.overview-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
-<!-- TOPBAR -->
 <div class="topbar">
   <div class="logo">LSS <span>/ Data Explorer</span></div>
   <div class="nav-tabs">
@@ -182,30 +170,20 @@ canvas{max-height:220px}
   <div class="status-area">
     <button class="btn-sm" onclick="toggleDebug()">⌗ Debug</button>
     <button class="btn-sm" onclick="fetchAll()">↻ Refresh</button>
-    <div>
-      <span class="sync-dot loading" id="dotU1"></span>
-      <span class="sync-label" id="lblU1">U1 …</span>
-    </div>
-    <div>
-      <span class="sync-dot loading" id="dotOE"></span>
-      <span class="sync-label" id="lblOE">OE …</span>
-    </div>
-    <div>
-      <span class="sync-dot loading" id="dotU2"></span>
-      <span class="sync-label" id="lblU2">U2 …</span>
-    </div>
+    <div><span class="sync-dot loading" id="dotU1"></span><span class="sync-label" id="lblU1">U1 …</span></div>
+    <div><span class="sync-dot loading" id="dotOE"></span><span class="sync-label" id="lblOE">OE …</span></div>
+    <div><span class="sync-dot loading" id="dotU2"></span><span class="sync-label" id="lblU2">U2 …</span></div>
   </div>
 </div>
 
 <div class="main">
 
-<!-- DEBUG -->
 <div class="debug-box" id="debugBox">
   <strong>Debug Log:</strong>
   <pre id="debugPre">—</pre>
 </div>
 
-<!-- ══════════ ALL UNITS PANEL ══════════ -->
+<!-- ALL UNITS -->
 <div class="unit-panel active" id="panel-all">
   <div class="sec-head">
     <span class="sec-dot" style="background:var(--accent)"></span>
@@ -216,7 +194,7 @@ canvas{max-height:220px}
     <div class="ov-card ov-u1" onclick="switchTab('u1')">
       <div class="ov-tag" style="color:var(--u1)">● Unit 1</div>
       <div class="ov-name">LSS Unit 1</div>
-      <div class="ov-cols">Preparatory Flow · Autoconer · Spinning<br>Compressor Power · Dew Point<br>Wet Filter · Dryer · Dry Filter · Header · Total</div>
+      <div class="ov-cols">Preparatory Flow · Autoconer<br>Compressor Power · Dew Point<br>Wet Filter · Dryer · Dry Filter · Header · Total</div>
       <div class="ov-rows" id="ovRowsU1" style="color:var(--u1)">—</div>
       <div class="ov-status" id="ovStatusU1" style="color:var(--muted)">Loading…</div>
     </div>
@@ -230,12 +208,11 @@ canvas{max-height:220px}
     <div class="ov-card ov-u2" onclick="switchTab('u2')">
       <div class="ov-tag" style="color:var(--u2)">● Unit 2</div>
       <div class="ov-name">LSS Unit 2</div>
-      <div class="ov-cols">Header Flow · Dew Point · Com Pressure<br>Wet Filter · Dryer · Dry Filter<br>Compressor Power · Link Coner · Spinning</div>
+      <div class="ov-cols">Header Flow · Dew Point · Com Pressure<br>Wet Filter · Dryer · Dry Filter<br>Compressor Power</div>
       <div class="ov-rows" id="ovRowsU2" style="color:var(--u2)">—</div>
       <div class="ov-status" id="ovStatusU2" style="color:var(--muted)">Loading…</div>
     </div>
   </div>
-  <!-- Combined trend chart -->
   <div class="cbox full" style="margin-bottom:16px">
     <div class="ctitle"><span class="cdot" style="background:var(--accent)"></span>Combined Header Flow — All Units</div>
     <div id="allFlowWrap"></div>
@@ -247,7 +224,7 @@ canvas{max-height:220px}
   </div>
 </div>
 
-<!-- ══════════ UNIT 1 PANEL ══════════ -->
+<!-- UNIT 1 -->
 <div class="unit-panel" id="panel-u1">
   <div class="sec-head">
     <span class="sec-dot" style="background:var(--u1)"></span>
@@ -260,31 +237,24 @@ canvas{max-height:220px}
     <div class="stat-pill">Range: <b id="stRangeU1">—</b></div>
   </div>
   <div class="cards" id="cardsU1"></div>
-  <div class="fbox" id="fboxU1">
+  <div class="fbox">
     <div class="frow">
       <div class="fg"><label>Date From</label><input type="date" id="fromU1"></div>
       <div class="fg"><label>Date To</label><input type="date" id="toU1"></div>
       <div class="fg"><label>Quick Range</label>
         <select id="qrU1" onchange="applyQR('u1')">
-          <option value="all" selected>All Time</option>
-          <option value="7">Last 7 Days</option>
-          <option value="30">Last 30 Days</option>
-          <option value="90">Last 90 Days</option>
+          <option value="all" selected>All Time</option><option value="7">Last 7 Days</option>
+          <option value="30">Last 30 Days</option><option value="90">Last 90 Days</option>
         </select>
       </div>
       <div class="fg"><label>Aggregation</label>
         <select id="aggU1">
-          <option value="raw">Raw</option>
-          <option value="hourly">Hourly Avg</option>
-          <option value="daily" selected>Daily Avg</option>
-          <option value="weekly">Weekly Avg</option>
-          <option value="monthly">Monthly Avg</option>
+          <option value="raw">Raw</option><option value="hourly">Hourly Avg</option>
+          <option value="daily" selected>Daily Avg</option><option value="weekly">Weekly Avg</option><option value="monthly">Monthly Avg</option>
         </select>
       </div>
       <div class="fg"><label>Chart Type</label>
-        <select id="ctypeU1" onchange="applyFilters('u1')">
-          <option value="line">Line</option><option value="bar">Bar</option>
-        </select>
+        <select id="ctypeU1" onchange="applyFilters('u1')"><option value="line">Line</option><option value="bar">Bar</option></select>
       </div>
     </div>
     <div class="divider"></div>
@@ -315,7 +285,7 @@ canvas{max-height:220px}
   </div>
 </div>
 
-<!-- ══════════ OE PANEL ══════════ -->
+<!-- OE -->
 <div class="unit-panel" id="panel-oe">
   <div class="sec-head">
     <span class="sec-dot" style="background:var(--oe)"></span>
@@ -334,25 +304,18 @@ canvas{max-height:220px}
       <div class="fg"><label>Date To</label><input type="date" id="toOE"></div>
       <div class="fg"><label>Quick Range</label>
         <select id="qrOE" onchange="applyQR('oe')">
-          <option value="all" selected>All Time</option>
-          <option value="7">Last 7 Days</option>
-          <option value="30">Last 30 Days</option>
-          <option value="90">Last 90 Days</option>
+          <option value="all" selected>All Time</option><option value="7">Last 7 Days</option>
+          <option value="30">Last 30 Days</option><option value="90">Last 90 Days</option>
         </select>
       </div>
       <div class="fg"><label>Aggregation</label>
         <select id="aggOE">
-          <option value="raw">Raw</option>
-          <option value="hourly">Hourly Avg</option>
-          <option value="daily" selected>Daily Avg</option>
-          <option value="weekly">Weekly Avg</option>
-          <option value="monthly">Monthly Avg</option>
+          <option value="raw">Raw</option><option value="hourly">Hourly Avg</option>
+          <option value="daily" selected>Daily Avg</option><option value="weekly">Weekly Avg</option><option value="monthly">Monthly Avg</option>
         </select>
       </div>
       <div class="fg"><label>Chart Type</label>
-        <select id="ctypeOE" onchange="applyFilters('oe')">
-          <option value="line">Line</option><option value="bar">Bar</option>
-        </select>
+        <select id="ctypeOE" onchange="applyFilters('oe')"><option value="line">Line</option><option value="bar">Bar</option></select>
       </div>
     </div>
     <div class="divider"></div>
@@ -383,7 +346,7 @@ canvas{max-height:220px}
   </div>
 </div>
 
-<!-- ══════════ UNIT 2 PANEL ══════════ -->
+<!-- UNIT 2 -->
 <div class="unit-panel" id="panel-u2">
   <div class="sec-head">
     <span class="sec-dot" style="background:var(--u2)"></span>
@@ -402,25 +365,18 @@ canvas{max-height:220px}
       <div class="fg"><label>Date To</label><input type="date" id="toU2"></div>
       <div class="fg"><label>Quick Range</label>
         <select id="qrU2" onchange="applyQR('u2')">
-          <option value="all" selected>All Time</option>
-          <option value="7">Last 7 Days</option>
-          <option value="30">Last 30 Days</option>
-          <option value="90">Last 90 Days</option>
+          <option value="all" selected>All Time</option><option value="7">Last 7 Days</option>
+          <option value="30">Last 30 Days</option><option value="90">Last 90 Days</option>
         </select>
       </div>
       <div class="fg"><label>Aggregation</label>
         <select id="aggU2">
-          <option value="raw">Raw</option>
-          <option value="hourly">Hourly Avg</option>
-          <option value="daily" selected>Daily Avg</option>
-          <option value="weekly">Weekly Avg</option>
-          <option value="monthly">Monthly Avg</option>
+          <option value="raw">Raw</option><option value="hourly">Hourly Avg</option>
+          <option value="daily" selected>Daily Avg</option><option value="weekly">Weekly Avg</option><option value="monthly">Monthly Avg</option>
         </select>
       </div>
       <div class="fg"><label>Chart Type</label>
-        <select id="ctypeU2" onchange="applyFilters('u2')">
-          <option value="line">Line</option><option value="bar">Bar</option>
-        </select>
+        <select id="ctypeU2" onchange="applyFilters('u2')"><option value="line">Line</option><option value="bar">Bar</option></select>
       </div>
     </div>
     <div class="divider"></div>
@@ -451,116 +407,90 @@ canvas{max-height:220px}
   </div>
 </div>
 
-</div><!-- /main -->
+</div>
 
 <script>
 'use strict';
 
-// ═══════════════════════════════════════════
-// SHEET CONFIG
-// ═══════════════════════════════════════════
 var SHEET_ID = '11KDGIOZx1lXSMA92aNNdfcamgjp0in_YnzdGwsij3Mg';
 
 var UNITS = {
   u1: {
     gid: '0',
-    accent: '#00d4aa',
-    accentDim: 'rgba(0,212,170,.15)',
-    cardClass: 'c-u1',
+    accent: '#00b894', accentDim: 'rgba(0,184,148,.15)', cardClass: 'c-u1',
     cols: [
-      {key:'U1_Prep_Flow',      cands:['u1_preparatory_flow','preparatory flow','u1 preparatory flow'],  label:'Prep Flow',       unit:'CFM', color:'#00d4aa'},
-      {key:'U1_Autoconer',      cands:['u1_autoconer_spinning','autoconer spinning','u1 autoconer'],      label:'Autoconer',       unit:'CFM', color:'#00b894'},
-      {key:'U1_Comp_Power',     cands:['u1_compressor_power','compressor power','u1 compressor power'],  label:'Comp Power',      unit:'kW',  color:'#fdcb6e'},
-      {key:'U1_DewPoint',       cands:['u1_dewpoint','u1_dew point','dew point','u1 dewpoint'],          label:'Dew Point',       unit:'°C',  color:'#74b9ff'},
-      {key:'U1_Wet_Filter',     cands:['u1_wet_filter','wet filter','u1 wet filter'],                    label:'Wet Filter',      unit:'bar', color:'#a29bfe'},
-      {key:'U1_Dryer',          cands:['u1_dryer','dryer','u1 dryer'],                                   label:'Dryer',           unit:'bar', color:'#fd79a8'},
-      {key:'U1_Dry_Filter',     cands:['u1_dry_filter','dry filter','u1 dry filter'],                    label:'Dry Filter',      unit:'bar', color:'#e17055'},
-      {key:'U1_Header_Flow',    cands:['u1_header_flow','header flow','u1 header flow'],                 label:'Header Flow',     unit:'CFM', color:'#00cec9'},
-      {key:'U1_Total_Flow',     cands:['u1_total_flow','total flow','u1 total flow'],                    label:'Total Flow',      unit:'CFM', color:'#55efc4'},
+      {key:'U1_Prep_Flow',   cands:['u1_preparatory_flow','preparatory flow','u1 preparatory flow'], label:'Prep Flow',   unit:'CFM', color:'#00b894'},
+      {key:'U1_Autoconer',   cands:['u1_autoconer_spinning','autoconer spinning','u1 autoconer'],     label:'Autoconer',   unit:'CFM', color:'#00976e'},
+      {key:'U1_Comp_Power',  cands:['u1_compressor_power','compressor power','u1 compressor power'], label:'Comp Power',  unit:'kW',  color:'#f6a800'},
+      {key:'U1_DewPoint',    cands:['u1_dewpoint','u1_dew point','dew point','u1 dewpoint'],         label:'Dew Point',   unit:'°C',  color:'#3b82f6'},
+      {key:'U1_Wet_Filter',  cands:['u1_wet_filter','wet filter','u1 wet filter'],                   label:'Wet Filter',  unit:'bar', color:'#8b5cf6'},
+      {key:'U1_Dryer',       cands:['u1_dryer','dryer','u1 dryer'],                                  label:'Dryer',       unit:'bar', color:'#ec4899'},
+      {key:'U1_Dry_Filter',  cands:['u1_dry_filter','dry filter','u1 dry filter'],                   label:'Dry Filter',  unit:'bar', color:'#ef4444'},
+      {key:'U1_Header_Flow', cands:['u1_header_flow','header flow','u1 header flow'],                label:'Header Flow', unit:'CFM', color:'#06b6d4'},
+      {key:'U1_Total_Flow',  cands:['u1_total_flow','total flow','u1 total flow'],                   label:'Total Flow',  unit:'CFM', color:'#10b981'},
     ],
     chartGroups: [
-      {id:'flow', title:'Flow — Total, Header, Prep, Autoconer', keys:['U1_Total_Flow','U1_Header_Flow','U1_Prep_Flow','U1_Autoconer'], full:true},
-      {id:'pressure', title:'Pressure — Wet Filter, Dryer, Dry Filter', keys:['U1_Wet_Filter','U1_Dryer','U1_Dry_Filter'], full:false},
-      {id:'dew', title:'Dew Point (°C)', keys:['U1_DewPoint'], full:false},
-      {id:'power', title:'Compressor Power (kW)', keys:['U1_Comp_Power'], full:false},
+      {id:'flow',     title:'Flow — Total, Header, Prep, Autoconer',    keys:['U1_Total_Flow','U1_Header_Flow','U1_Prep_Flow','U1_Autoconer'], full:true},
+      {id:'pressure', title:'Pressure — Wet Filter, Dryer, Dry Filter', keys:['U1_Wet_Filter','U1_Dryer','U1_Dry_Filter'],                   full:false},
+      {id:'dew',      title:'Dew Point (°C)',                           keys:['U1_DewPoint'],                                                full:false},
+      {id:'power',    title:'Compressor Power (kW)',                    keys:['U1_Comp_Power'],                                              full:false},
     ]
   },
   oe: {
     gid: '1633489142',
-    accent: '#ff7b47',
-    accentDim: 'rgba(255,123,71,.15)',
-    cardClass: 'c-oe',
+    accent: '#e05a2b', accentDim: 'rgba(224,90,43,.15)', cardClass: 'c-oe',
     cols: [
-      {key:'OE_Header_Flow',    cands:['oe_header_flow','header flow','oe header flow'],                 label:'Header Flow',     unit:'CFM', color:'#ff7b47'},
-      {key:'OE_DewPoint',       cands:['oe_dewpoint','oe_dew point','dew point','oe dewpoint'],          label:'Dew Point',       unit:'°C',  color:'#74b9ff'},
-      {key:'OE_Com_Pressure',   cands:['oe_com_pressure','com pressure','oe com pressure','oe_compressor_pressure','compressor pressure'], label:'Com Pressure', unit:'bar', color:'#ffeaa7'},
+      {key:'OE_Header_Flow',  cands:['oe_header_flow','header flow','oe header flow'],                                                     label:'Header Flow',  unit:'CFM', color:'#e05a2b'},
+      {key:'OE_DewPoint',     cands:['oe_dewpoint','oe_dew point','dew point','oe dewpoint'],                                              label:'Dew Point',    unit:'°C',  color:'#3b82f6'},
+      {key:'OE_Com_Pressure', cands:['oe_com_pressure','com pressure','oe com pressure','oe_compressor_pressure','compressor pressure'],   label:'Com Pressure', unit:'bar', color:'#f59e0b'},
     ],
     chartGroups: [
-      {id:'flow', title:'Header Flow (CFM)', keys:['OE_Header_Flow'], full:true},
-      {id:'dew', title:'Dew Point (°C)', keys:['OE_DewPoint'], full:false},
+      {id:'flow', title:'Header Flow (CFM)',         keys:['OE_Header_Flow'],  full:true},
+      {id:'dew',  title:'Dew Point (°C)',            keys:['OE_DewPoint'],     full:false},
       {id:'pres', title:'Compressor Pressure (bar)', keys:['OE_Com_Pressure'], full:false},
     ]
   },
   u2: {
     gid: '1899353298',
-    accent: '#7b6cff',
-    accentDim: 'rgba(123,108,255,.15)',
-    cardClass: 'c-u2',
+    accent: '#5b4de8', accentDim: 'rgba(91,77,232,.15)', cardClass: 'c-u2',
+    // NOTE: U2_Link_Coner and U2_Spinning intentionally REMOVED from cols and chartGroups
     cols: [
-      {key:'U2_Header_Flow',    cands:['u2_header_flow','header flow','u2 header flow'],                 label:'Header Flow',     unit:'CFM', color:'#7b6cff'},
-      {key:'U2_DewPoint',       cands:['u2_dewpoint','u2_dew point','dew point','u2 dewpoint'],          label:'Dew Point',       unit:'°C',  color:'#74b9ff'},
-      {key:'U2_Com_Pressure',   cands:['u2_com_pressure','com pressure','u2 com pressure','compressor pressure'], label:'Com Pressure', unit:'bar', color:'#a29bfe'},
-      {key:'U2_Wet_Filter',     cands:['u2_wet_filter','wet filter','u2 wet filter'],                    label:'Wet Filter',      unit:'bar', color:'#fd79a8'},
-      {key:'U2_Dryer',          cands:['u2_dryer','dryer','u2 dryer'],                                   label:'Dryer',           unit:'bar', color:'#fdcb6e'},
-      {key:'U2_Dry_Filter',     cands:['u2_dry_filter','dry filter','u2 dry filter'],                    label:'Dry Filter',      unit:'bar', color:'#e17055'},
-      {key:'U2_Comp_Power',     cands:['u2_compressor_power','compressor power','u2 compressor power'],  label:'Comp Power',      unit:'kW',  color:'#ffeaa7'},
-      {key:'U2_Link_Coner',     cands:['u2_link_coner','link coner','u2 link coner','linkconer'],        label:'Link Coner',      unit:'CFM', color:'#55efc4'},
-      {key:'U2_Spinning',       cands:['u2_spinning','spinning','u2 spinning'],                          label:'Spinning',        unit:'CFM', color:'#00cec9'},
+      {key:'U2_Header_Flow',    cands:['u2_header_flow','header flow','u2 header flow'],                          label:'Header Flow',  unit:'CFM', color:'#5b4de8'},
+      {key:'U2_DewPoint',       cands:['u2_dewpoint','u2_dew point','dew point','u2 dewpoint'],                   label:'Dew Point',    unit:'°C',  color:'#3b82f6'},
+      {key:'U2_Com_Pressure',   cands:['u2_com_pressure','com pressure','u2 com pressure','compressor pressure'], label:'Com Pressure', unit:'bar', color:'#8b5cf6'},
+      {key:'U2_Wet_Filter',     cands:['u2_wet_filter','wet filter','u2 wet filter'],                             label:'Wet Filter',   unit:'bar', color:'#ec4899'},
+      {key:'U2_Dryer',          cands:['u2_dryer','dryer','u2 dryer'],                                            label:'Dryer',        unit:'bar', color:'#f59e0b'},
+      {key:'U2_Dry_Filter',     cands:['u2_dry_filter','dry filter','u2 dry filter'],                             label:'Dry Filter',   unit:'bar', color:'#ef4444'},
+      {key:'U2_Comp_Power',     cands:['u2_compressor_power','compressor power','u2 compressor power'],           label:'Comp Power',   unit:'kW',  color:'#f6a800'},
     ],
     chartGroups: [
-      {id:'flow', title:'Flow — Header, Link Coner, Spinning', keys:['U2_Header_Flow','U2_Link_Coner','U2_Spinning'], full:true},
+      {id:'flow',     title:'Header Flow (CFM)',                              keys:['U2_Header_Flow'],                                            full:true},
       {id:'pressure', title:'Pressure — Wet Filter, Dryer, Dry Filter, Com', keys:['U2_Wet_Filter','U2_Dryer','U2_Dry_Filter','U2_Com_Pressure'], full:false},
-      {id:'dew', title:'Dew Point (°C)', keys:['U2_DewPoint'], full:false},
-      {id:'power', title:'Compressor Power (kW)', keys:['U2_Comp_Power'], full:false},
+      {id:'dew',      title:'Dew Point (°C)',                                keys:['U2_DewPoint'],                                               full:false},
+      {id:'power',    title:'Compressor Power (kW)',                         keys:['U2_Comp_Power'],                                             full:false},
     ]
   }
 };
 
-// ═══════════════════════════════════════════
-// STATE
-// ═══════════════════════════════════════════
 var state = {};
 ['u1','oe','u2'].forEach(function(uid){
-  state[uid] = {
-    allData: [], filteredData: [], activeParams: {},
-    charts: {}, sortKey: 'Timestamp', sortDir: -1, page: 1
-  };
+  state[uid] = { allData:[], filteredData:[], activeParams:{}, charts:{}, sortKey:'Timestamp', sortDir:-1, page:1 };
   UNITS[uid].cols.forEach(function(c){ state[uid].activeParams[c.key] = true; });
 });
 
-var debugLog = [];
-var currentTab = 'all';
+var debugLog = [], currentTab = 'all';
 
-// ═══════════════════════════════════════════
-// DEBUG
-// ═══════════════════════════════════════════
 function toggleDebug(){var b=document.getElementById('debugBox');b.style.display=b.style.display==='none'?'block':'none';}
 function log(msg){debugLog.push(msg);document.getElementById('debugPre').textContent=debugLog.slice(-80).join('\n');}
 
-// ═══════════════════════════════════════════
-// TAB SWITCHING
-// ═══════════════════════════════════════════
 function switchTab(tab){
-  currentTab = tab;
+  currentTab=tab;
   document.querySelectorAll('.unit-panel').forEach(function(p){p.classList.remove('active');});
   document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('active');});
   document.getElementById('panel-'+tab).classList.add('active');
   document.querySelector('.tab.t-'+tab).classList.add('active');
 }
 
-// ═══════════════════════════════════════════
-// HELPERS
-// ═══════════════════════════════════════════
 function fmtTS(ts){
   if(!ts) return '—';
   var d=(ts instanceof Date)?ts:new Date(ts); if(isNaN(d)) return String(ts);
@@ -587,7 +517,6 @@ function parseTS(s){
   if(m3) return new Date(+m3[1],+m3[2]-1,+m3[3],+m3[4],+m3[5]);
   var d=new Date(s); return isNaN(d)?null:d;
 }
-
 function splitLine(line){
   var res=[],cur='',inQ=false;
   for(var i=0;i<line.length;i++){
@@ -600,32 +529,26 @@ function splitLine(line){
   return res.map(function(v){return v.trim();});
 }
 
-// ═══════════════════════════════════════════
-// COLUMN MAPPING — exact then fuzzy
-// ═══════════════════════════════════════════
-function buildColMap(headers, cols, uid){
+function buildColMap(headers,cols,uid){
   var lc=headers.map(function(h){return h.toLowerCase().trim();});
-  var colMap={}, unmapped=[];
+  var colMap={},unmapped=[];
   log('['+uid+'] Headers: '+headers.join(' | '));
-
   cols.forEach(function(cd){
     for(var ci=0;ci<cd.cands.length;ci++){
       var cand=cd.cands[ci].toLowerCase();
       for(var hi=0;hi<lc.length;hi++){
-        if(lc[hi]===cand){colMap[cd.key]=hi;log('['+uid+'] MAP '+cd.key+' → ['+hi+'] "'+headers[hi]+'"');return;}
+        if(lc[hi]===cand){colMap[cd.key]=hi;log('['+uid+'] MAP '+cd.key+' → ['+hi+']');return;}
       }
     }
     unmapped.push(cd.key);
   });
-
-  // Fuzzy: all words in candidate appear in header
   unmapped.slice().forEach(function(key){
     var cd=cols.filter(function(c){return c.key===key;})[0];
     outer:for(var hi=0;hi<lc.length;hi++){
       for(var ci=0;ci<cd.cands.length;ci++){
         var words=cd.cands[ci].toLowerCase().split(' ');
         if(words.every(function(w){return lc[hi].indexOf(w)!==-1;})){
-          colMap[key]=hi;log('['+uid+'] FUZZY '+key+' → ['+hi+'] "'+headers[hi]+'"');
+          colMap[key]=hi;log('['+uid+'] FUZZY '+key+' → ['+hi+']');
           unmapped.splice(unmapped.indexOf(key),1);break outer;
         }
       }
@@ -635,18 +558,15 @@ function buildColMap(headers, cols, uid){
   return colMap;
 }
 
-function parseCSV(csv, uid){
+function parseCSV(csv,uid){
   var unit=UNITS[uid];
   var lines=csv.replace(/\r/g,'').split('\n').filter(function(l){return l.trim();});
   log('['+uid+'] Lines: '+lines.length);
   if(lines.length<2) return [];
-
   var headers=splitLine(lines[0]);
   var tsIdx=0;
   var lch=headers.map(function(h){return h.toLowerCase();});
   for(var i=0;i<lch.length;i++){if(lch[i]==='timestamp'||lch[i]==='date'||lch[i]==='time'){tsIdx=i;break;}}
-  log('['+uid+'] tsIdx='+tsIdx);
-
   var colMap=buildColMap(headers,unit.cols,uid);
   var rows=[],skipped=0;
   for(var i=1;i<lines.length;i++){
@@ -659,8 +579,7 @@ function parseCSV(csv, uid){
     unit.cols.forEach(function(cd){
       var idx=colMap[cd.key];
       if(idx===undefined||idx>=cells.length){obj[cd.key]=null;return;}
-      var raw=(cells[idx]||'').trim();
-      if(raw.charAt(0)==='"') raw=raw.replace(/^"|"$/g,'').trim();
+      var raw=(cells[idx]||'').trim().replace(/^"|"$/g,'').trim();
       var n=parseFloat(raw);
       obj[cd.key]=(raw===''||isNaN(n))?null:n;
     });
@@ -670,9 +589,6 @@ function parseCSV(csv, uid){
   return rows;
 }
 
-// ═══════════════════════════════════════════
-// FETCH
-// ═══════════════════════════════════════════
 function isCSV(t){return t&&t.trim().length>0&&t.trim().charAt(0)!=='<';}
 function tryURL(url){
   return fetch(url,{cache:'no-store'})
@@ -682,43 +598,32 @@ function tryURL(url){
 
 function fetchUnit(uid){
   var unit=UNITS[uid];
-  var dot=document.getElementById('dot'+uid.charAt(0).toUpperCase()+uid.slice(1));
-  var lbl=document.getElementById('lbl'+uid.charAt(0).toUpperCase()+uid.slice(1));
-  // Normalize IDs: u1→U1, oe→OE, u2→U2
   var ID=uid==='oe'?'OE':uid.toUpperCase();
-  dot=document.getElementById('dot'+ID);
-  lbl=document.getElementById('lbl'+ID);
-  if(dot){dot.className='sync-dot loading';}
-  if(lbl){lbl.textContent=ID+' …';}
-
+  var dot=document.getElementById('dot'+ID), lbl=document.getElementById('lbl'+ID);
+  if(dot) dot.className='sync-dot loading';
+  if(lbl) lbl.textContent=ID+' …';
   var gviz='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&gid='+unit.gid+'&_='+Date.now();
   var expo='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/export?format=csv&gid='+unit.gid+'&_='+Date.now();
-
   return tryURL(gviz)
     .catch(function(){return tryURL(expo);})
     .then(function(csv){
       var rows=parseCSV(csv,uid).sort(function(a,b){return(a._ts||0)-(b._ts||0);});
-      state[uid].allData=rows;
-      state[uid].filteredData=rows;
-      if(dot){dot.className='sync-dot ok';}
-      if(lbl){lbl.textContent=ID+' · '+rows.length.toLocaleString();}
-      // Overview update
+      state[uid].allData=rows; state[uid].filteredData=rows;
+      if(dot) dot.className='sync-dot ok';
+      if(lbl) lbl.textContent=ID+' · '+rows.length.toLocaleString();
       var ovRows=document.getElementById('ovRows'+ID);
       var ovStatus=document.getElementById('ovStatus'+ID);
       if(ovRows) ovRows.textContent=rows.length.toLocaleString()+' rows';
       if(ovStatus){
         var f=rows.length?fmtTS(rows[0]._ts).split(' ')[0]:'—';
         var l=rows.length?fmtTS(rows[rows.length-1]._ts).split(' ')[0]:'—';
-        ovStatus.textContent=f+' → '+l;ovStatus.style.color='var(--'+uid+')';
+        ovStatus.textContent=f+' → '+l; ovStatus.style.color='var(--'+uid+')';
       }
-      buildCards(uid);
-      buildFilterDropdown(uid);
-      buildParamButtons(uid);
-      applyFilters(uid);
+      buildCards(uid); buildFilterDropdown(uid); buildParamButtons(uid); applyFilters(uid);
     })
     .catch(function(err){
-      if(dot){dot.className='sync-dot err';}
-      if(lbl){lbl.textContent=ID+' ERR';}
+      if(dot) dot.className='sync-dot err';
+      if(lbl) lbl.textContent=ID+' ERR';
       log('['+uid+'] ERROR: '+err.message);
       document.getElementById('table'+ID).innerHTML='<div class="err-box">❌ '+err.message+'<br>Share sheet as "Anyone with link → Viewer".</div>';
     });
@@ -732,20 +637,15 @@ function fetchAll(){
   });
 }
 
-// ═══════════════════════════════════════════
-// CARDS
-// ═══════════════════════════════════════════
 function buildCards(uid){
-  var unit=UNITS[uid];
-  var ID=uid==='oe'?'OE':uid.toUpperCase();
-  var wrap=document.getElementById('cards'+ID);
-  if(!wrap) return;
+  var unit=UNITS[uid], ID=uid==='oe'?'OE':uid.toUpperCase();
+  var wrap=document.getElementById('cards'+ID); if(!wrap) return;
   wrap.innerHTML='';
   unit.cols.forEach(function(cd){
     var el=document.createElement('div');
     el.className='card '+unit.cardClass;
-    el.id='card_'+uid+'_'+cd.key;
-    el.innerHTML='<div class="lbl">'+cd.label+'</div><div class="val" id="cv_'+uid+'_'+cd.key+'">—</div>'+
+    el.innerHTML='<div class="lbl">'+cd.label+'</div>'+
+      '<div class="val" id="cv_'+uid+'_'+cd.key+'">—</div>'+
       '<div class="rng" id="cr_'+uid+'_'+cd.key+'"></div>'+
       '<div class="cnt" id="cc_'+uid+'_'+cd.key+'" style="color:'+cd.color+'"></div>';
     wrap.appendChild(el);
@@ -753,8 +653,7 @@ function buildCards(uid){
 }
 
 function updateCards(uid){
-  var unit=UNITS[uid];
-  var data=state[uid].filteredData;
+  var unit=UNITS[uid], data=state[uid].filteredData;
   unit.cols.forEach(function(cd){
     var vals=data.map(function(r){return num(r[cd.key]);}).filter(function(v){return v!==null;});
     var cv=document.getElementById('cv_'+uid+'_'+cd.key);
@@ -769,57 +668,39 @@ function updateCards(uid){
   });
 }
 
-// ═══════════════════════════════════════════
-// FILTER DROPDOWN
-// ═══════════════════════════════════════════
 function buildFilterDropdown(uid){
-  var unit=UNITS[uid];
-  var ID=uid==='oe'?'OE':uid.toUpperCase();
-  var sel=document.getElementById('fcol'+ID);
-  if(!sel) return;
+  var unit=UNITS[uid], ID=uid==='oe'?'OE':uid.toUpperCase();
+  var sel=document.getElementById('fcol'+ID); if(!sel) return;
   sel.innerHTML='<option value="">None</option>';
-  unit.cols.forEach(function(cd){
-    sel.innerHTML+='<option value="'+cd.key+'">'+cd.label+'</option>';
-  });
+  unit.cols.forEach(function(cd){sel.innerHTML+='<option value="'+cd.key+'">'+cd.label+'</option>';});
 }
 
-// ═══════════════════════════════════════════
-// PARAM BUTTONS
-// ═══════════════════════════════════════════
 function buildParamButtons(uid){
-  var unit=UNITS[uid];
-  var ID=uid==='oe'?'OE':uid.toUpperCase();
-  var wrap=document.getElementById('params'+ID);
-  if(!wrap) return;
+  var unit=UNITS[uid], ID=uid==='oe'?'OE':uid.toUpperCase();
+  var wrap=document.getElementById('params'+ID); if(!wrap) return;
   wrap.innerHTML='';
   unit.cols.forEach(function(cd){
     var btn=document.createElement('button');
-    btn.className='pbtn';btn.textContent=cd.label;
-    btn.style.cssText='border-color:'+cd.color+';background:'+cd.color+';color:#000';
+    btn.className='pbtn'; btn.textContent=cd.label;
+    btn.style.cssText='border-color:'+cd.color+';background:'+cd.color+'22;color:'+cd.color;
     btn.onclick=(function(key,color,b){return function(){
-      var on=Object.values(state[uid].activeParams).filter(Boolean).length;
+      var on=0, keys=Object.keys(state[uid].activeParams);
+      for(var i=0;i<keys.length;i++){if(state[uid].activeParams[keys[i]])on++;}
       if(state[uid].activeParams[key]&&on<=1) return;
       state[uid].activeParams[key]=!state[uid].activeParams[key];
-      b.style.background=state[uid].activeParams[key]?color:'transparent';
-      b.style.color=state[uid].activeParams[key]?'#000':color;
+      b.style.background=state[uid].activeParams[key]?color+'22':'transparent';
+      b.style.color=state[uid].activeParams[key]?color:'#94a3b8';
+      b.style.borderColor=state[uid].activeParams[key]?color:'#d0d5e8';
       renderCharts(uid,aggregate(uid));
     };})(cd.key,cd.color,btn);
     wrap.appendChild(btn);
   });
 }
 
-// ═══════════════════════════════════════════
-// QUICK RANGE
-// ═══════════════════════════════════════════
 function applyQR(uid){
   var ID=uid==='oe'?'OE':uid.toUpperCase();
   var v=document.getElementById('qr'+ID).value;
-  if(!v||v==='all'){
-    document.getElementById('from'+ID).value='';
-    document.getElementById('to'+ID).value='';
-    if(state[uid].allData.length) applyFilters(uid);
-    return;
-  }
+  if(!v||v==='all'){document.getElementById('from'+ID).value='';document.getElementById('to'+ID).value='';if(state[uid].allData.length)applyFilters(uid);return;}
   var toD=new Date(),fromD=new Date();
   fromD.setDate(fromD.getDate()-parseInt(v));
   document.getElementById('to'+ID).value=toD.toISOString().split('T')[0];
@@ -827,9 +708,6 @@ function applyQR(uid){
   if(state[uid].allData.length) applyFilters(uid);
 }
 
-// ═══════════════════════════════════════════
-// FILTER
-// ═══════════════════════════════════════════
 function applyFilters(uid){
   var ID=uid==='oe'?'OE':uid.toUpperCase();
   var from=document.getElementById('from'+ID).value;
@@ -837,45 +715,33 @@ function applyFilters(uid){
   var col=(document.getElementById('fcol'+ID)||{value:''}).value;
   var op=(document.getElementById('fop'+ID)||{value:'gt'}).value;
   var val=parseFloat((document.getElementById('fval'+ID)||{value:''}).value);
-
   state[uid].filteredData=state[uid].allData.filter(function(row){
     var ts=row._ts;
     if(from&&ts&&ts<new Date(from)) return false;
     if(to&&ts&&ts>new Date(to+'T23:59:59')) return false;
     if(col&&!isNaN(val)){
       var rv=num(row[col]);if(rv===null) return false;
-      if(op==='gt'&&rv<=val) return false;
-      if(op==='lt'&&rv>=val) return false;
-      if(op==='gte'&&rv<val) return false;
-      if(op==='lte'&&rv>val) return false;
+      if(op==='gt'&&rv<=val) return false;if(op==='lt'&&rv>=val) return false;
+      if(op==='gte'&&rv<val) return false;if(op==='lte'&&rv>val) return false;
       if(op==='eq'&&rv!==val) return false;
     }
     return true;
   });
   state[uid].page=1;
-  updateStatsBar(uid);
-  updateCards(uid);
-  renderCharts(uid,aggregate(uid));
-  renderTable(uid);
+  updateStatsBar(uid); updateCards(uid); renderCharts(uid,aggregate(uid)); renderTable(uid);
   if(currentTab==='all') renderOverviewCharts();
 }
 
 function updateStatsBar(uid){
   var ID=uid==='oe'?'OE':uid.toUpperCase();
-  var st=document.getElementById('stats'+ID);
-  if(st) st.style.display='flex';
-  var tot=document.getElementById('stTotal'+ID);
-  var filt=document.getElementById('stFilt'+ID);
-  var rng=document.getElementById('stRange'+ID);
-  var sub=document.getElementById('sub'+ID);
+  var st=document.getElementById('stats'+ID); if(st) st.style.display='flex';
   var fd=state[uid].filteredData, ad=state[uid].allData;
-  if(tot) tot.textContent=ad.length.toLocaleString();
-  if(filt) filt.textContent=fd.length.toLocaleString();
-  if(rng&&fd.length){
-    var f=fd[0]._ts,l=fd[fd.length-1]._ts;
-    rng.textContent=(f?fmtTS(f).split(' ')[0]:'—')+' → '+(l?fmtTS(l).split(' ')[0]:'—');
-  }
-  if(sub) sub.textContent=ad.length.toLocaleString()+' rows loaded · '+new Date().toLocaleTimeString();
+  var tot=document.getElementById('stTotal'+ID); if(tot) tot.textContent=ad.length.toLocaleString();
+  var filt=document.getElementById('stFilt'+ID); if(filt) filt.textContent=fd.length.toLocaleString();
+  var rng=document.getElementById('stRange'+ID);
+  if(rng&&fd.length){var f=fd[0]._ts,l=fd[fd.length-1]._ts;rng.textContent=(f?fmtTS(f).split(' ')[0]:'—')+' → '+(l?fmtTS(l).split(' ')[0]:'—');}
+  var sub=document.getElementById('sub'+ID);
+  if(sub) sub.textContent=ad.length.toLocaleString()+' rows · '+new Date().toLocaleTimeString();
 }
 
 function doReset(uid){
@@ -886,23 +752,17 @@ function doReset(uid){
   var fc=document.getElementById('fcol'+ID);if(fc)fc.value='';
   var fv=document.getElementById('fval'+ID);if(fv)fv.value='';
   UNITS[uid].cols.forEach(function(c){state[uid].activeParams[c.key]=true;});
-  buildParamButtons(uid);
-  applyFilters(uid);
+  buildParamButtons(uid); applyFilters(uid);
 }
 
-// ═══════════════════════════════════════════
-// AGGREGATION
-// ═══════════════════════════════════════════
 function aggregate(uid){
   var ID=uid==='oe'?'OE':uid.toUpperCase();
-  var aggEl=document.getElementById('agg'+ID);
-  var agg=aggEl?aggEl.value:'daily';
+  var aggEl=document.getElementById('agg'+ID), agg=aggEl?aggEl.value:'daily';
   var data=state[uid].filteredData;
   if(agg==='raw') return data;
-  var groups={};
-  var pad=function(n){return String(n).padStart(2,'0');};
+  var groups={}, pad=function(n){return String(n).padStart(2,'0');};
   data.forEach(function(row){
-    var ts=row._ts;if(!ts||isNaN(ts)) return;
+    var ts=row._ts; if(!ts||isNaN(ts)) return;
     var key;
     if(agg==='monthly') key=ts.getFullYear()+'-'+pad(ts.getMonth()+1);
     else if(agg==='weekly'){var d=new Date(ts);d.setDate(d.getDate()-d.getDay());key=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
@@ -912,8 +772,7 @@ function aggregate(uid){
     groups[key].push(row);
   });
   return Object.keys(groups).sort().map(function(k){
-    var rows=groups[k];
-    var r={_ts:rows[0]._ts,_label:k,_count:rows.length};
+    var rows=groups[k], r={_ts:rows[0]._ts,_label:k,_count:rows.length};
     UNITS[uid].cols.forEach(function(cd){
       var vals=rows.map(function(row){return num(row[cd.key]);}).filter(function(v){return v!==null;});
       r[cd.key]=vals.length?(+(vals.reduce(function(a,b){return a+b;},0)/vals.length).toFixed(3)):null;
@@ -922,13 +781,9 @@ function aggregate(uid){
   });
 }
 
-// ═══════════════════════════════════════════
-// CHARTS
-// ═══════════════════════════════════════════
 function getLabels(data,uid){
   var ID=uid==='oe'?'OE':uid.toUpperCase();
-  var aggEl=document.getElementById('agg'+ID);
-  var agg=aggEl?aggEl.value:'daily';
+  var aggEl=document.getElementById('agg'+ID), agg=aggEl?aggEl.value:'daily';
   return data.map(function(r){
     var ts=r._ts instanceof Date?r._ts:(r._label?new Date(r._label):null);
     if(r._label&&(!ts||isNaN(ts))) return r._label;
@@ -939,46 +794,32 @@ function getLabels(data,uid){
 function mkDS(key,color,data,yAxis,fill){
   var cd=null;
   ['u1','oe','u2'].forEach(function(u){UNITS[u].cols.forEach(function(c){if(c.key===key)cd=c;});});
-  var isBar=false;
-  return{
-    label:cd?(cd.label+(cd.unit?' ('+cd.unit+')':'')):key,
+  return{label:cd?(cd.label+(cd.unit?' ('+cd.unit+')':'')):key,
     data:data.map(function(r){return num(r[key]);}),
-    borderColor:color,
-    backgroundColor:fill?color+'33':color+'15',
-    borderWidth:1.8,
-    pointRadius:data.length>500?0:(data.length>100?1:2),
-    tension:0.35,fill:!!fill,spanGaps:true,
-    yAxisID:yAxis||'y'
-  };
+    borderColor:color,backgroundColor:fill?color+'28':color+'10',borderWidth:1.8,
+    pointRadius:data.length>500?0:(data.length>100?1:2),tension:0.35,fill:!!fill,spanGaps:true,yAxisID:yAxis||'y'};
 }
 function mkDSBar(key,color,data,yAxis){
   var cd=null;
   ['u1','oe','u2'].forEach(function(u){UNITS[u].cols.forEach(function(c){if(c.key===key)cd=c;});});
-  return{
-    label:cd?(cd.label+(cd.unit?' ('+cd.unit+')':'')):key,
-    data:data.map(function(r){return num(r[key]);}),
-    backgroundColor:color+'bb',borderWidth:0,spanGaps:true,
-    yAxisID:yAxis||'y'
-  };
+  return{label:cd?(cd.label+(cd.unit?' ('+cd.unit+')':'')):key,
+    data:data.map(function(r){return num(r[key]);}),backgroundColor:color+'cc',borderWidth:0,spanGaps:true,yAxisID:yAxis||'y'};
 }
 
 function mkOpts(accent,yL,y2L){
   var sc={
-    x:{ticks:{color:'#6b7394',maxTicksLimit:14,font:{size:9,family:'DM Mono'}},grid:{color:'rgba(255,255,255,.04)'}},
-    y:{type:'linear',position:'left',title:{display:!!yL,text:yL||'',color:'#6b7394',font:{size:9}},
-       ticks:{color:'#6b7394',font:{size:9,family:'DM Mono'}},grid:{color:'rgba(255,255,255,.04)'}}
+    x:{ticks:{color:'#94a3b8',maxTicksLimit:14,font:{size:9,family:'DM Mono'}},grid:{color:'#f0f2f8'}},
+    y:{type:'linear',position:'left',title:{display:!!yL,text:yL||'',color:'#94a3b8',font:{size:9}},
+       ticks:{color:'#94a3b8',font:{size:9,family:'DM Mono'}},grid:{color:'#f0f2f8'}}
   };
-  if(y2L) sc.y1={type:'linear',position:'right',title:{display:true,text:y2L,color:'#6b7394',font:{size:9}},
-    ticks:{color:'#6b7394',font:{size:9,family:'DM Mono'}},grid:{drawOnChartArea:false}};
-  return{
-    responsive:true,maintainAspectRatio:true,animation:false,
-    interaction:{mode:'index',intersect:false},
+  if(y2L) sc.y1={type:'linear',position:'right',title:{display:true,text:y2L,color:'#94a3b8',font:{size:9}},
+    ticks:{color:'#94a3b8',font:{size:9,family:'DM Mono'}},grid:{drawOnChartArea:false}};
+  return{responsive:true,maintainAspectRatio:true,animation:false,interaction:{mode:'index',intersect:false},
     plugins:{
-      legend:{labels:{color:'#9ba5c7',font:{size:10,family:'DM Sans'},usePointStyle:true,pointStyleWidth:8,padding:12}},
-      tooltip:{backgroundColor:'#1c2030',borderColor:'#252a3a',borderWidth:1,titleColor:accent,bodyColor:'#9ba5c7',padding:10,titleFont:{family:'DM Mono'},bodyFont:{family:'DM Mono',size:11}}
-    },
-    scales:sc
-  };
+      legend:{labels:{color:'#64748b',font:{size:10,family:'DM Sans'},usePointStyle:true,pointStyleWidth:8,padding:12}},
+      tooltip:{backgroundColor:'#fff',borderColor:'#e2e6f0',borderWidth:1,titleColor:accent,bodyColor:'#64748b',padding:10,
+        titleFont:{family:'DM Mono'},bodyFont:{family:'DM Mono',size:11}}
+    },scales:sc};
 }
 
 function renderOneChart(wrapEl,chartKey,ctype,datasets,labels,opts,chartsObj){
@@ -990,20 +831,14 @@ function renderOneChart(wrapEl,chartKey,ctype,datasets,labels,opts,chartsObj){
 }
 
 function renderCharts(uid,aggData){
-  var unit=UNITS[uid];
-  var ID=uid==='oe'?'OE':uid.toUpperCase();
+  var unit=UNITS[uid], ID=uid==='oe'?'OE':uid.toUpperCase();
   var ctypeEl=document.getElementById('ctype'+ID);
   var ctype=ctypeEl?(ctypeEl.value==='bar'?'bar':'line'):'line';
   var labels=getLabels(aggData,uid);
-  var wrap=document.getElementById('charts'+ID);
-  if(!wrap) return;
-
-  // Build chart group HTML if not already built
-  var built=wrap.getAttribute('data-built');
-  if(!built){
+  var wrap=document.getElementById('charts'+ID); if(!wrap) return;
+  if(!wrap.getAttribute('data-built')){
     var html='<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">';
     unit.chartGroups.forEach(function(g){
-      var col=g.full?'1/-1':'auto';
       html+='<div class="cbox'+(g.full?' full':'')+'" style="'+(g.full?'grid-column:1/-1;':'')+'">'+
         '<div class="ctitle"><span class="cdot" style="background:'+unit.accent+'"></span>'+g.title+'</div>'+
         '<div id="cw_'+uid+'_'+g.id+'"></div></div>';
@@ -1012,10 +847,8 @@ function renderCharts(uid,aggData){
     wrap.innerHTML=html;
     wrap.setAttribute('data-built','1');
   }
-
   unit.chartGroups.forEach(function(g){
-    var wrapEl=document.getElementById('cw_'+uid+'_'+g.id);
-    if(!wrapEl) return;
+    var wrapEl=document.getElementById('cw_'+uid+'_'+g.id); if(!wrapEl) return;
     var ds=g.keys.filter(function(k){return state[uid].activeParams[k];}).map(function(k,i){
       var cd=unit.cols.filter(function(c){return c.key===k;})[0];
       var color=cd?cd.color:unit.accent;
@@ -1027,93 +860,54 @@ function renderCharts(uid,aggData){
   });
 }
 
-// ═══════════════════════════════════════════
-// OVERVIEW CHARTS
-// ═══════════════════════════════════════════
 var overviewCharts={};
 function renderOverviewCharts(){
-  // Combined header flow
   var allAgg={u1:aggregate('u1'),oe:aggregate('oe'),u2:aggregate('u2')};
-  // Use u1 labels as reference
   var flowWrap=document.getElementById('allFlowWrap');
   if(flowWrap){
     var ds=[];
-    if(state.u1.filteredData.length){
-      var lbl1=getLabels(allAgg.u1,'u1');
-      ds.push({label:'U1 Total Flow (CFM)',data:allAgg.u1.map(function(r){return num(r.U1_Total_Flow);}),
-        borderColor:'#00d4aa',backgroundColor:'rgba(0,212,170,.15)',borderWidth:1.8,tension:.3,spanGaps:true,fill:true,
-        pointRadius:allAgg.u1.length>200?0:1});
-    }
-    if(state.oe.filteredData.length){
-      ds.push({label:'OE Header Flow (CFM)',data:allAgg.oe.map(function(r){return num(r.OE_Header_Flow);}),
-        borderColor:'#ff7b47',backgroundColor:'rgba(255,123,71,.15)',borderWidth:1.8,tension:.3,spanGaps:true,fill:false,
-        pointRadius:allAgg.oe.length>200?0:1});
-    }
-    if(state.u2.filteredData.length){
-      ds.push({label:'U2 Header Flow (CFM)',data:allAgg.u2.map(function(r){return num(r.U2_Header_Flow);}),
-        borderColor:'#7b6cff',backgroundColor:'rgba(123,108,255,.15)',borderWidth:1.8,tension:.3,spanGaps:true,fill:false,
-        pointRadius:allAgg.u2.length>200?0:1});
-    }
-    var longestAgg=allAgg.u1.length>=allAgg.oe.length&&allAgg.u1.length>=allAgg.u2.length?allAgg.u1:
-      (allAgg.oe.length>=allAgg.u2.length?allAgg.oe:allAgg.u2);
-    var longestUid=allAgg.u1.length>=allAgg.oe.length&&allAgg.u1.length>=allAgg.u2.length?'u1':
-      (allAgg.oe.length>=allAgg.u2.length?'oe':'u2');
-    var labels=getLabels(longestAgg,longestUid);
-    // Pad shorter datasets
+    if(state.u1.filteredData.length) ds.push({label:'U1 Total Flow (CFM)',data:allAgg.u1.map(function(r){return num(r.U1_Total_Flow);}),borderColor:'#00b894',backgroundColor:'rgba(0,184,148,.12)',borderWidth:1.8,tension:.3,spanGaps:true,fill:true,pointRadius:allAgg.u1.length>200?0:1});
+    if(state.oe.filteredData.length) ds.push({label:'OE Header Flow (CFM)',data:allAgg.oe.map(function(r){return num(r.OE_Header_Flow);}),borderColor:'#e05a2b',backgroundColor:'rgba(224,90,43,.12)',borderWidth:1.8,tension:.3,spanGaps:true,fill:false,pointRadius:allAgg.oe.length>200?0:1});
+    if(state.u2.filteredData.length) ds.push({label:'U2 Header Flow (CFM)',data:allAgg.u2.map(function(r){return num(r.U2_Header_Flow);}),borderColor:'#5b4de8',backgroundColor:'rgba(91,77,232,.12)',borderWidth:1.8,tension:.3,spanGaps:true,fill:false,pointRadius:allAgg.u2.length>200?0:1});
+    var longest=allAgg.u1.length>=allAgg.oe.length&&allAgg.u1.length>=allAgg.u2.length?allAgg.u1:(allAgg.oe.length>=allAgg.u2.length?allAgg.oe:allAgg.u2);
+    var longestUid=allAgg.u1.length>=allAgg.oe.length&&allAgg.u1.length>=allAgg.u2.length?'u1':(allAgg.oe.length>=allAgg.u2.length?'oe':'u2');
+    var labels=getLabels(longest,longestUid);
     ds.forEach(function(d){while(d.data.length<labels.length)d.data.push(null);});
-    renderOneChart(flowWrap,'allFlow','line',ds,labels,mkOpts('#f0e040','CFM'),overviewCharts);
+    renderOneChart(flowWrap,'allFlow','line',ds,labels,mkOpts('#d97706','CFM'),overviewCharts);
   }
-
-  // Dew point mini charts
-  [['u1','allDewU1Wrap','U1_DewPoint'],['oe','allDewOEWrap','OE_DewPoint'],['u2','allDewU2Wrap','U2_DewPoint']]
-  .forEach(function(cfg){
-    var w=document.getElementById(cfg[1]);if(!w) return;
-    var unit=UNITS[cfg[0]];
-    var da=allAgg[cfg[0]];
-    var ds=[{label:'Dew Point (°C)',data:da.map(function(r){return num(r[cfg[2]]);}),
-      borderColor:unit.accent,backgroundColor:unit.accentDim,borderWidth:1.8,tension:.3,spanGaps:true,fill:true,
-      pointRadius:da.length>200?0:1}];
-    var lbl=getLabels(da,cfg[0]);
-    renderOneChart(w,'dew_'+cfg[0],'line',ds,lbl,mkOpts(unit.accent,'°C'),overviewCharts);
+  [['u1','allDewU1Wrap','U1_DewPoint'],['oe','allDewOEWrap','OE_DewPoint'],['u2','allDewU2Wrap','U2_DewPoint']].forEach(function(cfg){
+    var w=document.getElementById(cfg[1]); if(!w) return;
+    var unit=UNITS[cfg[0]], da=allAgg[cfg[0]];
+    var ds=[{label:'Dew Point (°C)',data:da.map(function(r){return num(r[cfg[2]]);}),borderColor:unit.accent,backgroundColor:unit.accentDim,borderWidth:1.8,tension:.3,spanGaps:true,fill:true,pointRadius:da.length>200?0:1}];
+    renderOneChart(w,'dew_'+cfg[0],'line',ds,getLabels(da,cfg[0]),mkOpts(unit.accent,'°C'),overviewCharts);
   });
 }
 
-// ═══════════════════════════════════════════
-// TABLE
-// ═══════════════════════════════════════════
 function renderTable(uid){
-  var ID=uid==='oe'?'OE':uid.toUpperCase();
-  var unit=UNITS[uid];
+  var ID=uid==='oe'?'OE':uid.toUpperCase(), unit=UNITS[uid];
   var data=state[uid].filteredData;
   var ps=parseInt(document.getElementById('ps'+ID).value);
   var tp=Math.max(1,Math.ceil(data.length/ps));
   if(state[uid].page>tp) state[uid].page=tp;
-
   var sorted=data.slice().sort(function(a,b){
     var va,vb;
     if(state[uid].sortKey==='Timestamp'){va=(a._ts||new Date(0)).getTime();vb=(b._ts||new Date(0)).getTime();}
     else{va=num(a[state[uid].sortKey])||0;vb=num(b[state[uid].sortKey])||0;}
     return(va-vb)*state[uid].sortDir;
   });
-
   var start=(state[uid].page-1)*ps;
   var page=sorted.slice(start,start+ps);
   var tt=document.getElementById('ttitle'+ID);
   if(tt) tt.textContent='Data — '+data.length.toLocaleString()+' records'+(data.length!==state[uid].allData.length?' (filtered)':'');
-
   if(!data.length){
-    document.getElementById('table'+ID).innerHTML='<div style="text-align:center;padding:40px;color:var(--muted);font-family:DM Mono,monospace;font-size:12px">No records match filters.</div>';
+    document.getElementById('table'+ID).innerHTML='<div style="text-align:center;padding:40px;color:var(--muted);font-size:12px">No records match filters.</div>';
     document.getElementById('pag'+ID).innerHTML='';return;
   }
-
   var keys=['Timestamp'].concat(unit.cols.map(function(c){return c.key;}));
   var hdrs=['Timestamp'].concat(unit.cols.map(function(c){return c.label+'<br><small style="color:var(--muted);font-weight:400">'+c.unit+'</small>';}));
   var html='<table><thead><tr>';
   hdrs.forEach(function(h,i){
-    var k=keys[i];
-    var sk=state[uid].sortKey;
-    var sd=state[uid].sortDir;
-    var cls=sk===k?(sd===1?'sort-asc':'sort-desc'):'';
+    var k=keys[i], cls=state[uid].sortKey===k?(state[uid].sortDir===1?'sort-asc':'sort-desc'):'';
     html+='<th class="'+cls+'" onclick="doSort(\''+uid+'\',\''+k+'\')">'+h+'</th>';
   });
   html+='</tr></thead><tbody>';
@@ -1129,15 +923,15 @@ function renderTable(uid){
 
 function renderPag(uid,tp,total){
   var ID=uid==='oe'?'OE':uid.toUpperCase();
-  var pg=document.getElementById('pag'+ID);if(!pg) return;
+  var pg=document.getElementById('pag'+ID); if(!pg) return;
   if(tp<=1){pg.innerHTML='';return;}
   var cp=state[uid].page;
   var html='<button class="pg-btn" onclick="changePage(\''+uid+'\',1)" '+(cp===1?'disabled':'')+'>«</button>';
   html+='<button class="pg-btn" onclick="changePage(\''+uid+'\','+(cp-1)+')" '+(cp===1?'disabled':'')+'>‹</button>';
   var s=Math.max(1,cp-2),e=Math.min(tp,cp+2);
-  if(s>1) html+='<button class="pg-btn" onclick="changePage(\''+uid+'\',1)">1</button>'+(s>2?'<span style="color:var(--muted);padding:0 3px">…</span>':'');
+  if(s>1) html+='<button class="pg-btn" onclick="changePage(\''+uid+'\',1)">1</button>'+(s>2?'<span style="padding:0 3px;color:var(--muted)">…</span>':'');
   for(var p=s;p<=e;p++) html+='<button class="pg-btn'+(p===cp?' active':'')+'" onclick="changePage(\''+uid+'\','+p+')">'+p+'</button>';
-  if(e<tp) html+=(e<tp-1?'<span style="color:var(--muted);padding:0 3px">…</span>':'')+
+  if(e<tp) html+=(e<tp-1?'<span style="padding:0 3px;color:var(--muted)">…</span>':'')+
     '<button class="pg-btn" onclick="changePage(\''+uid+'\','+tp+')">'+tp+'</button>';
   html+='<button class="pg-btn" onclick="changePage(\''+uid+'\','+(cp+1)+')" '+(cp===tp?'disabled':'')+'>›</button>';
   html+='<button class="pg-btn" onclick="changePage(\''+uid+'\','+tp+')" '+(cp===tp?'disabled':'')+'>»</button>';
@@ -1157,14 +951,9 @@ function doSort(uid,key){
   renderTable(uid);
 }
 
-// ═══════════════════════════════════════════
-// EXPORT
-// ═══════════════════════════════════════════
 function doExport(uid){
-  var unit=UNITS[uid];
-  var ID=uid==='oe'?'OE':uid.toUpperCase();
-  var aggEl=document.getElementById('agg'+ID);
-  var agg=aggEl?aggEl.value:'daily';
+  var unit=UNITS[uid], ID=uid==='oe'?'OE':uid.toUpperCase();
+  var aggEl=document.getElementById('agg'+ID), agg=aggEl?aggEl.value:'daily';
   var data=agg==='raw'?state[uid].filteredData:aggregate(uid);
   var hdr=['Timestamp'].concat(unit.cols.map(function(c){return c.label+' ('+c.unit+')';}));
   var csv=hdr.join(',')+'\n';
@@ -1178,9 +967,6 @@ function doExport(uid){
   a.click();
 }
 
-// ═══════════════════════════════════════════
-// INIT
-// ═══════════════════════════════════════════
 fetchAll();
 </script>
 </body>
