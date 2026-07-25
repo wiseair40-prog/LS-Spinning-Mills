@@ -625,6 +625,7 @@ function tryURL(url){
 
 function fetchUnit(uid){
   var unit=UNITS[uid];
+  var _gen=(state[uid]._gen=(state[uid]._gen||0)+1);
   var ID=uid==='oe'?'OE':uid.toUpperCase();
   var dot=document.getElementById('dot'+ID), lbl=document.getElementById('lbl'+ID);
   if(dot) dot.className='sync-dot loading';
@@ -642,7 +643,7 @@ function fetchUnit(uid){
       .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
       .then(function(j){log('['+uid+'] '+cd.key+' ok: '+(j.data||[]).length+' pts ('+j.bucket+')');return {cd:cd,data:j.data||[]};})
       .catch(function(e){log('['+uid+'] '+cd.key+' FAIL: '+e.message);return {cd:cd,data:[]};});
-  })).then(function(results){
+  })).then(function(results){ if(_gen!==state[uid]._gen) return;
     var byTs={};
     results.forEach(function(res){
       res.data.forEach(function(p){
