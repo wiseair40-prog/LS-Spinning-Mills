@@ -265,7 +265,7 @@ canvas{max-height:220px}
       </div>
       <div class="fg"><label>Value</label><input type="number" id="fvalU1" placeholder="e.g. 100" step="any" style="width:110px"></div>
       <div class="fg" style="display:flex;gap:7px;align-items:flex-end">
-        <button class="btn-apply" onclick="applyFilters('u1')">▶ Apply</button>
+        <button class="btn-apply" onclick="fetchUnit('u1')">▶ Apply</button>
         <button class="btn-reset" onclick="doReset('u1')">↺ Reset</button>
         <button class="btn-export" onclick="doExport('u1')">⬇ CSV</button>
       </div>
@@ -326,7 +326,7 @@ canvas{max-height:220px}
       </div>
       <div class="fg"><label>Value</label><input type="number" id="fvalOE" placeholder="e.g. 100" step="any" style="width:110px"></div>
       <div class="fg" style="display:flex;gap:7px;align-items:flex-end">
-        <button class="btn-apply" onclick="applyFilters('oe')">▶ Apply</button>
+        <button class="btn-apply" onclick="fetchUnit('oe')">▶ Apply</button>
         <button class="btn-reset" onclick="doReset('oe')">↺ Reset</button>
         <button class="btn-export" onclick="doExport('oe')">⬇ CSV</button>
       </div>
@@ -387,7 +387,7 @@ canvas{max-height:220px}
       </div>
       <div class="fg"><label>Value</label><input type="number" id="fvalU2" placeholder="e.g. 100" step="any" style="width:110px"></div>
       <div class="fg" style="display:flex;gap:7px;align-items:flex-end">
-        <button class="btn-apply" onclick="applyFilters('u2')">▶ Apply</button>
+        <button class="btn-apply" onclick="fetchUnit('u2')">▶ Apply</button>
         <button class="btn-reset" onclick="doReset('u2')">↺ Reset</button>
         <button class="btn-export" onclick="doExport('u2')">⬇ CSV</button>
       </div>
@@ -412,7 +412,34 @@ canvas{max-height:220px}
 <script>
 'use strict';
 
-var SHEET_ID = '11KDGIOZx1lXSMA92aNNdfcamgjp0in_YnzdGwsij3Mg';
+var SHEET_ID = '11KDGIOZx1lXSMA92aNNdfcamgjp0in_YnzdGwsij3Mg'; // legacy (no longer fetched)
+
+// ── WiseAir Archive API ──────────────────────────────────────────────
+var API_BASE = 'https://168-144-76-214.sslip.io';
+var DEVICE_MAP = {
+  // Unit 1
+  U1_Prep_Flow:   {device:'LSS-U1-Preparatory Flow',            keys:'flow'},
+  U1_Autoconer:   {device:'3rd Hall Autoconer and Spinning',    keys:'flow'},
+  U1_Comp_Power:  {device:'LSS-U1-Power',                       keys:'Power'},
+  U1_DewPoint:    {device:'LSS-U1-Dew Point',                   keys:'dewpoint,Dewpoint'},
+  U1_Wet_Filter:  {device:'LSS-U1-Wetfilter Outlet Pressure',   keys:'pressure'},
+  U1_Dryer:       {device:'LSS-U1-Dryer Outlet Pressure',       keys:'pressure'},
+  // U1_Dry_Filter: no matching LSS-U1 device in archive (open question)
+  U1_Header_Flow: {device:'LSS-U1-Main Header',                 keys:'flow'},
+  // U1_Total_Flow: no matching LSS-U1 device in archive (open question)
+  // OE
+  OE_Header_Flow:  {device:'LSS-OE-Compressor Outlet Flow',     keys:'flow'},
+  OE_DewPoint:     {device:'LSS-OE-Dew Point',                  keys:'dewpoint'},
+  OE_Com_Pressure: {device:'LSS-OE-Compressor Outlet Pressure', keys:'pressure'},
+  // Unit 2
+  U2_Header_Flow:  {device:'LSS-U2-MainHeader',                 keys:'flow'},
+  U2_DewPoint:     {device:'LSS-U2-Dew Point Sensor',           keys:'dewpoint'},
+  U2_Com_Pressure: {device:'LSS-U2-Compressor Outlet Pressure', keys:'pressure'},
+  U2_Wet_Filter:   {device:'LSS-U2-WetFilter Outlet Pressure',  keys:'pressure'},
+  U2_Dryer:        {device:'LSS-U2-Dryer Outlet Pressure',      keys:'pressure'},
+  U2_Dry_Filter:   {device:'LSS-U2-Dryfilter Outlet Pressure',  keys:'pressure'},
+  U2_Comp_Power:   {device:'LSS-U2-Power',                      keys:'Power,power'},
+};
 
 var UNITS = {
   u1: {
@@ -602,31 +629,50 @@ function fetchUnit(uid){
   var dot=document.getElementById('dot'+ID), lbl=document.getElementById('lbl'+ID);
   if(dot) dot.className='sync-dot loading';
   if(lbl) lbl.textContent=ID+' …';
-  var gviz='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&gid='+unit.gid+'&_='+Date.now();
-  var expo='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/export?format=csv&gid='+unit.gid+'&_='+Date.now();
-  return tryURL(gviz)
-    .catch(function(){return tryURL(expo);})
-    .then(function(csv){
-      var rows=parseCSV(csv,uid).sort(function(a,b){return(a._ts||0)-(b._ts||0);});
-      state[uid].allData=rows; state[uid].filteredData=rows;
-      if(dot) dot.className='sync-dot ok';
-      if(lbl) lbl.textContent=ID+' · '+rows.length.toLocaleString();
-      var ovRows=document.getElementById('ovRows'+ID);
-      var ovStatus=document.getElementById('ovStatus'+ID);
-      if(ovRows) ovRows.textContent=rows.length.toLocaleString()+' rows';
-      if(ovStatus){
-        var f=rows.length?fmtTS(rows[0]._ts).split(' ')[0]:'—';
-        var l=rows.length?fmtTS(rows[rows.length-1]._ts).split(' ')[0]:'—';
-        ovStatus.textContent=f+' → '+l; ovStatus.style.color='var(--'+uid+')';
-      }
-      buildCards(uid); buildFilterDropdown(uid); buildParamButtons(uid); applyFilters(uid);
-    })
-    .catch(function(err){
-      if(dot) dot.className='sync-dot err';
-      if(lbl) lbl.textContent=ID+' ERR';
-      log('['+uid+'] ERROR: '+err.message);
-      document.getElementById('table'+ID).innerHTML='<div class="err-box">❌ '+err.message+'<br>Share sheet as "Anyone with link → Viewer".</div>';
+  var fromV=(document.getElementById('from'+ID)||{value:''}).value;
+  var toV=(document.getElementById('to'+ID)||{value:''}).value;
+  var toMs = toV ? new Date(toV+'T23:59:59').getTime() : Date.now();
+  var fromMs = fromV ? new Date(fromV).getTime() : (toMs - 7*86400000);
+  var defs=unit.cols.filter(function(cd){return DEVICE_MAP[cd.key];});
+  return Promise.all(defs.map(function(cd){
+    var m=DEVICE_MAP[cd.key];
+    var url=API_BASE+'/history?device='+encodeURIComponent(m.device)+
+            '&keys='+encodeURIComponent(m.keys)+'&from='+fromMs+'&to='+toMs+'&bucket=auto';
+    return fetch(url,{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+      .then(function(j){log('['+uid+'] '+cd.key+' ok: '+(j.data||[]).length+' pts ('+j.bucket+')');return {cd:cd,data:j.data||[]};})
+      .catch(function(e){log('['+uid+'] '+cd.key+' FAIL: '+e.message);return {cd:cd,data:[]};});
+  })).then(function(results){
+    var byTs={};
+    results.forEach(function(res){
+      res.data.forEach(function(p){
+        var t=Math.round(p.ts/60000)*60000;
+        var row=byTs[t];
+        if(!row){row=byTs[t]={_ts:new Date(t)};unit.cols.forEach(function(c){row[c.key]=null;});}
+        if(p.value!==null&&p.value!==undefined) row[res.cd.key]=p.value;
+      });
     });
+    var rows=Object.keys(byTs).map(function(k){return byTs[k];}).sort(function(a,b){return a._ts-b._ts;});
+    state[uid].allData=rows; state[uid].filteredData=rows;
+    if(dot) dot.className='sync-dot ok';
+    if(lbl) lbl.textContent=ID+' · '+rows.length.toLocaleString();
+    var ovRows=document.getElementById('ovRows'+ID);
+    var ovStatus=document.getElementById('ovStatus'+ID);
+    if(ovRows) ovRows.textContent=rows.length.toLocaleString()+' rows';
+    if(ovStatus){
+      var f=rows.length?fmtTS(rows[0]._ts).split(' ')[0]:'—';
+      var l=rows.length?fmtTS(rows[rows.length-1]._ts).split(' ')[0]:'—';
+      ovStatus.textContent=f+' → '+l; ovStatus.style.color='var(--'+uid+')';
+    }
+    buildCards(uid); buildFilterDropdown(uid); buildParamButtons(uid); applyFilters(uid);
+  })
+  .catch(function(err){
+    if(dot) dot.className='sync-dot err';
+    if(lbl) lbl.textContent=ID+' ERR';
+    log('['+uid+'] ERROR: '+err.message);
+    var t=document.getElementById('table'+ID);
+    if(t) t.innerHTML='<div class="err-box">❌ '+err.message+'</div>';
+  });
 }
 
 function fetchAll(){
@@ -700,12 +746,17 @@ function buildParamButtons(uid){
 function applyQR(uid){
   var ID=uid==='oe'?'OE':uid.toUpperCase();
   var v=document.getElementById('qr'+ID).value;
-  if(!v||v==='all'){document.getElementById('from'+ID).value='';document.getElementById('to'+ID).value='';if(state[uid].allData.length)applyFilters(uid);return;}
+  if(!v||v==='all'){
+    // "All" = full archive history (archive starts 2025-07-22)
+    document.getElementById('from'+ID).value='2025-07-01';
+    document.getElementById('to'+ID).value=new Date().toISOString().split('T')[0];
+    fetchUnit(uid);return;
+  }
   var toD=new Date(),fromD=new Date();
   fromD.setDate(fromD.getDate()-parseInt(v));
   document.getElementById('to'+ID).value=toD.toISOString().split('T')[0];
   document.getElementById('from'+ID).value=fromD.toISOString().split('T')[0];
-  if(state[uid].allData.length) applyFilters(uid);
+  fetchUnit(uid);
 }
 
 function applyFilters(uid){
@@ -752,7 +803,7 @@ function doReset(uid){
   var fc=document.getElementById('fcol'+ID);if(fc)fc.value='';
   var fv=document.getElementById('fval'+ID);if(fv)fv.value='';
   UNITS[uid].cols.forEach(function(c){state[uid].activeParams[c.key]=true;});
-  buildParamButtons(uid); applyFilters(uid);
+  buildParamButtons(uid); fetchUnit(uid);
 }
 
 function aggregate(uid){
