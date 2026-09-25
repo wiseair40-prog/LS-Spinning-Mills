@@ -633,7 +633,7 @@ function fetchUnit(uid){
   var fromV=(document.getElementById('from'+ID)||{value:''}).value;
   var toV=(document.getElementById('to'+ID)||{value:''}).value;
   var toMs = toV ? new Date(toV+'T23:59:59').getTime() : Date.now();
-  var fromMs = fromV ? new Date(fromV).getTime() : (toMs - 7*86400000);
+  var fromMs = fromV ? new Date(fromV).getTime() : (((document.getElementById('qr'+ID)||{}).value==='all') ? Date.UTC(2024,0,1) : (toMs - 7*86400000));
   var defs=unit.cols.filter(function(cd){return DEVICE_MAP[cd.key];});
   return Promise.all(defs.map(function(cd){
     var m=DEVICE_MAP[cd.key];
